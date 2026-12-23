@@ -28,7 +28,7 @@ header{overflow-x:clip;overflow-y:visible}
 .beam.b2{left:42%;background:linear-gradient(var(--gold),transparent 85%);--f:-26deg;--t:26deg;animation-duration:12s}
 .beam.b3{right:4%;background:linear-gradient(var(--pink),transparent 85%);--f:34deg;--t:-6deg;animation-duration:10s}
 @keyframes sweep{from{transform:rotate(var(--f))}to{transform:rotate(var(--t))}}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:30px;align-items:center;padding-top:64px;padding-bottom:40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:30px;align-items:end;padding-top:112px;padding-bottom:44px}
 h1{font-weight:900;font-size:clamp(3rem,8.2vw,6.4rem);line-height:1.08;margin:0 0 20px;letter-spacing:-.02em}
 h1 span{display:block}
 h1 i{font-style:normal;display:inline-block;background:linear-gradient(100deg,#FFF6D0 0,#FFC93C 22%,#FF7A3C 40%,#FF2E93 58%,#FFC93C 78%,#FFF6D0 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both,shine 6s linear infinite;animation-delay:calc(var(--n)*80ms),calc(var(--n)*-320ms);filter:drop-shadow(0 5px 0 rgba(90,0,70,.75))}
@@ -43,9 +43,9 @@ h1 i{font-style:normal;display:inline-block;background:linear-gradient(100deg,#F
 @keyframes turn{to{--a:360deg}}
 .photo{position:absolute;inset:38px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#FF5CAB,#6A1BC9 62%,#2B0A52)}
 .photo svg{width:100%;height:100%;display:block}
-.me{position:absolute;inset:0;z-index:2;clip-path:path("M-60 -80H460V215H362A162 162 0 0 1 38 215H-60Z");pointer-events:none}
-.me img{position:absolute;left:50%;bottom:22px;width:404px;transform:translateX(-46%);transform-origin:50% 100%;animation:hello 5s ease-in-out infinite}
-@keyframes hello{0%,100%{transform:translateX(-46%) rotate(-1.2deg)}50%{transform:translateX(-46%) rotate(1.2deg) scale(1.02)}}
+.me{position:absolute;inset:0;z-index:2;pointer-events:none}
+.me img{position:absolute;left:50%;bottom:-92px;width:366px;transform:translateX(-50%);transform-origin:50% 100%;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent);animation:hello 6s ease-in-out infinite}
+@keyframes hello{0%,100%{transform:translateX(-50%) rotate(-.7deg)}50%{transform:translateX(-50%) rotate(.7deg) scale(1.015)}}
 .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) 0 0/280% 100%;animation:glint 6s ease-in-out infinite}
 @keyframes glint{0%,55%{background-position:130% 0}85%,100%{background-position:-40% 0}}
 .bulb{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#FFF9DC;box-shadow:0 0 14px 4px var(--gold);transform:rotate(calc(var(--n)*15deg)) translateY(-181px);animation:chase 1.2s linear infinite;animation-delay:calc(var(--n)*-.1s)}
@@ -109,8 +109,8 @@ dialog .btn:not(.main):hover{background:#F1E8FF}
 #form .plain{color:#5B1FB0}
 #err{color:#B3123F;font-weight:700;margin:0 0 12px}
 #toast{position:fixed;z-index:9;left:50%;bottom:28px;transform:translateX(-50%);background:var(--gold);color:#2B0A52;padding:12px 24px;border-radius:24px;font-weight:700;max-width:90vw}
-@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 300px}.star{zoom:.75}.item{grid-template-columns:minmax(0,1fr) 160px;gap:22px 28px}.cover{grid-column:1/-1}}
-@media(max-width:700px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;padding-top:56px}.star{order:-1;justify-self:center;zoom:.62}h1{text-align:center}.lead{text-align:center;margin-inline:auto}.item{grid-template-columns:1fr;padding:18px;margin:24px 0}.qr{width:auto;min-height:44px;justify-self:start;text-decoration:underline;font-size:1rem}.qr svg{display:none}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 300px}.star{zoom:.75}.me img{bottom:-124px}.item{grid-template-columns:minmax(0,1fr) 160px;gap:22px 28px}.cover{grid-column:1/-1}}
+@media(max-width:700px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;padding-top:74px}.star{order:-1;justify-self:center;zoom:.62}.me{clip-path:path("M-60 -140H460V215H362A162 162 0 0 1 38 215H-60Z")}.me img{bottom:-22px;width:330px;-webkit-mask:none;mask:none}h1{text-align:center}.lead{text-align:center;margin-inline:auto}.item{grid-template-columns:1fr;padding:18px;margin:24px 0}.qr{width:auto;min-height:44px;justify-self:start;text-decoration:underline;font-size:1rem}.qr svg{display:none}}
 .still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
 </style>
 </head>
@@ -125,7 +125,7 @@ dialog .btn:not(.main):hover{background:#F1E8FF}
       <div class="cats" id="cats" role="group" aria-label="分類"></div>
     </div>
   </div>
-  <div class="star"><div class="rays"></div><div class="ring"></div><div class="photo" id="photo"></div><span class="bulb" style="--n:0"></span><span class="bulb" style="--n:1"></span><span class="bulb" style="--n:2"></span><span class="bulb" style="--n:3"></span><span class="bulb" style="--n:4"></span><span class="bulb" style="--n:5"></span><span class="bulb" style="--n:6"></span><span class="bulb" style="--n:7"></span><span class="bulb" style="--n:8"></span><span class="bulb" style="--n:9"></span><span class="bulb" style="--n:10"></span><span class="bulb" style="--n:11"></span><span class="bulb" style="--n:12"></span><span class="bulb" style="--n:13"></span><span class="bulb" style="--n:14"></span><span class="bulb" style="--n:15"></span><span class="bulb" style="--n:16"></span><span class="bulb" style="--n:17"></span><span class="bulb" style="--n:18"></span><span class="bulb" style="--n:19"></span><span class="bulb" style="--n:20"></span><span class="bulb" style="--n:21"></span><span class="bulb" style="--n:22"></span><span class="bulb" style="--n:23"></span><div class="me" id="me"><img src="photo.webp" alt="王朝杰的照片"></div></div>
+  <div class="star"><div class="rays"></div><div class="ring"></div><div class="photo" id="photo"></div><span class="bulb" style="--n:0"></span><span class="bulb" style="--n:1"></span><span class="bulb" style="--n:2"></span><span class="bulb" style="--n:3"></span><span class="bulb" style="--n:4"></span><span class="bulb" style="--n:5"></span><span class="bulb" style="--n:6"></span><span class="bulb" style="--n:7"></span><span class="bulb" style="--n:8"></span><span class="bulb" style="--n:9"></span><span class="bulb" style="--n:10"></span><span class="bulb" style="--n:11"></span><span class="bulb" style="--n:12"></span><span class="bulb" style="--n:13"></span><span class="bulb" style="--n:14"></span><span class="bulb" style="--n:15"></span><span class="bulb" style="--n:16"></span><span class="bulb" style="--n:17"></span><span class="bulb" style="--n:18"></span><span class="bulb" style="--n:19"></span><span class="bulb" style="--n:20"></span><span class="bulb" style="--n:21"></span><span class="bulb" style="--n:22"></span><span class="bulb" style="--n:23"></span><div class="me" id="me"><img src="photo.webp?v=2" alt="王朝杰的照片"></div></div>
 </div></header>
 <section class="manage" id="panel" hidden><div class="wrap">
   <b id="mstate"></b>
