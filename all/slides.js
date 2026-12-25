@@ -14,6 +14,7 @@ window.SLIDES = [
   },
   {
     "title": "知識夥伴大冒險",
+    "locked": true,
     "desc": "用試題產生器出題，上課玩 3D 闖關遊戲，學生用平板搶答。",
     "category": "課堂遊戲",
     "url": "https://jie0710git.github.io/3D-Game-Kahoot/",
