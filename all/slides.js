@@ -40,5 +40,13 @@ window.SLIDES = [
     "url": "https://jie0710git.github.io/xinjia-ai-music/",
     "cover": "covers/xinjia-ai-music.jpg?v=2",
     "links": []
+  },
+  {
+    "title": "從 Prompt 到 Skill",
+    "desc": "國小教師研習：學會和 AI 溝通的四招，再把自己的教學方法做成 Gemini 的 Skill。",
+    "category": "AI 教學",
+    "url": "https://jie0710git.github.io/prompt-to-skill/",
+    "cover": "covers/prompt-to-skill.jpg",
+    "links": []
   }
 ];
