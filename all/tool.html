@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教學工具</title>
+<style>html,body{margin:0;height:100%;background:#fff}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}#m{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:14px;padding:24px;background:#18042F;color:#fff;font:700 20px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}#m a{color:#FFC93C}[hidden]{display:none!important}</style></head>
+<body><div id="m" role="status"><span id="t">工具載入中…</span><a href="./" id="b" hidden>回到首頁</a></div>
+<script src="config.js"></script><script src="store.js"></script>
+<script>
+(async()=>{const id=new URLSearchParams(location.search).get('id')||'',$=i=>document.getElementById(i);
+try{if(!/^[\w-]{6,80}$/.test(id))throw{status:404};
+ const f=await STORE.file(id,p=>$('t').textContent='工具載入中… '+Math.round(p*100)+'%');
+ const x=document.createElement('iframe');x.allow='fullscreen; autoplay; clipboard-read; clipboard-write; microphone; camera';x.title='教學工具';
+ x.onload=()=>{try{document.title=x.contentDocument.title||document.title}catch(e){}$('m').hidden=true;x.focus()};x.src=URL.createObjectURL(new Blob([f],{type:'text/html;charset=utf-8'}));document.body.append(x)}
+catch(e){$('t').textContent=e.status?'這個工具目前沒有開放，或已經移除。':'連不上網路，請稍後重新整理。';$('b').hidden=false}})();
+</script></body></html>

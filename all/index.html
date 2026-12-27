@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>王朝杰的教學簡報</title>
-<meta name="description" content="研習與課堂用的互動簡報，可直接開啟或掃 QR Code。">
+<title>王朝杰的教學資源</title>
+<meta name="description" content="研習與課堂用的教學簡報、教學工具和 SKILL，可以直接開啟或掃 QR Code。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -21,7 +21,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-header,.manage,main,footer{position:relative;z-index:1}
+header,main,footer{position:relative;z-index:1}
 header{overflow-x:clip;overflow-y:visible}
 .beam{position:absolute;top:-140px;width:260px;height:1000px;transform-origin:50% 0;pointer-events:none;mix-blend-mode:screen;opacity:.5;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);-webkit-mask:linear-gradient(#000 25%,transparent 52%);mask:linear-gradient(#000 25%,transparent 52%);animation:sweep 9s ease-in-out infinite alternate}
 .beam.b1{left:4%;background:linear-gradient(var(--cyan),transparent 85%);--f:-34deg;--t:8deg}
@@ -53,10 +53,6 @@ h1 i{font-style:normal;display:inline-block;background:linear-gradient(100deg,#F
 .find{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:center}
 .find input{flex:1 1 240px;max-width:360px;height:52px;padding:0 22px;border:2px solid #fff;border-radius:26px;background:rgba(24,4,47,.72);color:#fff}
 .find input::placeholder{color:#D9C8F2}
-.cats{display:flex;flex-wrap:wrap;gap:8px}
-.cats button{border:2px solid rgba(255,255,255,.45);background:rgba(24,4,47,.6);border-radius:22px;min-height:44px;padding:0 18px;font-weight:700}
-.cats button:hover{border-color:var(--gold)}
-.cats button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2B0A52}
 .item{--c:var(--pink);display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr) 160px;gap:34px;padding:30px;margin:30px 0;align-items:center;border-radius:28px;position:relative;background:linear-gradient(120deg,rgba(74,20,130,.95),rgba(38,8,74,.95));isolation:isolate}
 .item:nth-child(4n+2){--c:var(--cyan)}.item:nth-child(4n+3){--c:var(--gold)}.item:nth-child(4n){--c:#4DFFB0}
 .item:before{content:"";position:absolute;inset:-3px;border-radius:31px;z-index:-2;background:conic-gradient(from var(--a),transparent 0 12%,var(--c) 24%,#fff 28%,var(--c) 32%,transparent 46% 62%,var(--c) 76%,transparent 88%);animation:turn 6s linear infinite}
@@ -83,157 +79,124 @@ footer{padding:20px 28px 100px!important;display:flex;flex-wrap:wrap;gap:8px 26p
 #count{margin-right:auto}
 .plain{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;color:#9FEDFF;font-weight:500}
 .plain.del{color:var(--err)}.plain:disabled{color:#9A86B8;text-decoration:none;cursor:default}
-.manage{background:#12022A;border-block:2px solid var(--gold)}
-.manage .wrap{padding-top:22px;padding-bottom:22px}
-.manage b{font-size:1.15rem}.manage a{color:#9FEDFF}
-.manage p{margin:4px 0 14px;max-width:48em}
-.manage ol{margin:0 0 14px;padding-left:1.4em}
-.tools{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:14px;padding-top:8px;border-top:1px dashed var(--line);align-items:center}
-.state{font-size:.95rem;font-weight:700}.state.ok{color:#6BFFB8}.state.bad{color:var(--err)}
 dialog{border:0;padding:0;max-width:none;max-height:none;color:#2B0A52}
 dialog::backdrop{background:rgba(12,1,28,.8)}
 dialog .btn:not(.main){color:#2B0A52;border-color:#2B0A52}
 dialog .btn:not(.main):hover{background:#F1E8FF}
 #big{width:100vw;height:100vh;height:100dvh;margin:0;background:#fff}
-#big[open],#form[open]{animation:zoom .35s cubic-bezier(.2,1.2,.4,1)}
+#big[open],#text[open]{animation:zoom .35s cubic-bezier(.2,1.2,.4,1)}
 @keyframes zoom{from{transform:scale(.7);opacity:0}}
 #big>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;padding:2vh 5vw;text-align:center;border:14px solid;border-image:linear-gradient(120deg,#FF2E93,#FFC93C,#2BD9FF,#8B3DFF) 1}
 #big h2{font-size:clamp(1.5rem,4.4vh,3.2rem);margin:0}
 #big svg{height:min(60vh,78vw);width:auto;display:block}
 #bigurl{font-size:clamp(1rem,3vh,2rem);font-weight:500;overflow-wrap:anywhere;line-height:1.35}
-#form{width:min(620px,calc(100vw - 24px));margin:auto;border-radius:20px;max-height:calc(100dvh - 24px);overflow:auto;background:#fff}
-#form form{padding:28px}
-#form label{display:block;font-weight:700;margin-bottom:16px}
-#form small{display:block;font-weight:400;color:#5D4A7A;line-height:1.5}
-#form input,#form textarea{width:100%;font-weight:400;padding:10px 12px;border:1.5px solid #8672A6;border-radius:8px;margin-top:4px;background:#fff}
-#form .acts{justify-content:flex-end;margin-top:8px}
-#form .plain{color:#5B1FB0}
-#err{color:#B3123F;font-weight:700;margin:0 0 12px}
 #toast{position:fixed;z-index:9;left:50%;bottom:28px;transform:translateX(-50%);background:var(--gold);color:#2B0A52;padding:12px 24px;border-radius:24px;font-weight:700;max-width:90vw}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 300px}.star{zoom:.75}.me img{bottom:-124px}.item{grid-template-columns:minmax(0,1fr) 160px;gap:22px 28px}.cover{grid-column:1/-1}}
 @media(max-width:700px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;padding-top:74px}.star{order:-1;justify-self:center;zoom:.62}.me{clip-path:path("M-60 -140H460V215H362A162 162 0 0 1 38 215H-60Z")}.me img{bottom:-22px;width:330px;-webkit-mask:none;mask:none}h1{text-align:center}.lead{text-align:center;margin-inline:auto}.item{grid-template-columns:1fr;padding:18px;margin:24px 0}.qr{width:auto;min-height:44px;justify-self:start;text-decoration:underline;font-size:1rem}.qr svg{display:none}}
+/* 左側分類 */
+#cats{position:fixed;z-index:3;left:0;top:0;bottom:0;width:216px;padding:36px 18px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:rgba(18,2,42,.86);border-right:2px solid rgba(255,201,60,.55)}
+#cats button{display:flex;align-items:center;gap:8px;min-height:58px;padding:8px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.4);background:rgba(74,20,130,.7);font-weight:700;font-size:1.08rem;text-align:left}
+#cats button:hover{border-color:var(--gold)}#cats button[aria-pressed=true],.sub button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2B0A52}
+body{padding-left:216px}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.sub button{border:2px solid rgba(255,255,255,.4);background:rgba(24,4,47,.6);border-radius:22px;min-height:44px;padding:0 16px;font-weight:500}
+#note{background:var(--gold);color:#2B0A52;font-weight:700;border-radius:14px;padding:12px 20px}
+.item.noqr{grid-template-columns:minmax(0,430px) minmax(0,1fr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;margin:22px 0}
+.sk{display:flex;flex-direction:column;border:1.5px solid #C99A3F;border-radius:20px;padding:20px;background:linear-gradient(155deg,#4B1A8C,#32105F)}
+.sk h2{font-size:1.25rem;color:#FFE9AE;margin:2px 0 6px;overflow-wrap:anywhere}.sk p{margin:0 0 10px;font-size:1rem;color:#EADDFB;overflow-wrap:anywhere}.sk .cat{color:#FFD973;font-size:.95rem}
+.sk .nt{background:#5A1A78;border-radius:10px;padding:8px 12px;color:#fff}
+.sk .acts{margin-top:auto;padding-top:6px;gap:8px}.sk .btn{min-height:44px;padding:0 15px;font-size:1rem}.lnk{background:none;border:0;color:#9FEDFF;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
+.src{color:#EADDFB}.src a{color:#FFD973}
+#text{width:min(860px,calc(100vw - 24px));margin:auto;max-height:calc(100dvh - 24px);border-radius:20px;padding:26px;background:#fff}#text pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.7 "Noto Sans TC","PingFang TC",sans-serif;background:#F6F0FF;padding:16px;border-radius:12px;max-height:58vh;overflow:auto}
+@media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) 300px}.star{zoom:.75}.me img{bottom:-124px}.item,.item.noqr{grid-template-columns:minmax(0,1fr) 160px;gap:22px 28px}.item.noqr>div:last-child{grid-column:1/-1}.cover{grid-column:1/-1}}
+@media(max-width:900px){body{padding-left:0}#cats{position:sticky;z-index:4;bottom:auto;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:10px 14px;gap:8px;border-right:0;border-bottom:2px solid rgba(255,201,60,.55);background:#18042F}#cats button{flex:none;min-height:46px;padding:4px 14px;font-size:1rem;border-radius:23px}}
+@media(max-width:520px){#cats{padding:10px 8px;gap:6px;justify-content:space-between}#cats button{padding:4px 11px;font-size:.95rem}}
+@media(max-width:700px){.star{zoom:.62}.me img{bottom:-22px}.hero{padding-top:74px;grid-template-columns:1fr}.item,.item.noqr{grid-template-columns:1fr}}
 .still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<nav id="cats" aria-label="分類"></nav>
 <header><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="wrap hero">
   <div>
-    <h1 aria-label="王朝杰的教學簡報"><span aria-hidden="true"><i style="--n:0">王</i><i style="--n:1">朝</i><i style="--n:2">杰</i></span><span aria-hidden="true"><i style="--n:3">教</i><i style="--n:4">學</i><i style="--n:5">簡</i><i style="--n:6">報</i></span></h1>
-    <p class="lead">挑一份簡報打開，或掃 QR Code 帶著走。</p>
+    <h1 aria-label="王朝杰的教學資源"><span aria-hidden="true"><i style="--n:0">王</i><i style="--n:1">朝</i><i style="--n:2">杰</i></span><span aria-hidden="true"><i style="--n:3">教</i><i style="--n:4">學</i><i style="--n:5">資</i><i style="--n:6">源</i></span></h1>
+    <p class="lead">挑一個打開，或掃 QR Code 帶著走。</p>
     <div class="find">
-      <input type="search" id="q" placeholder="找簡報，例如：遊戲" aria-label="搜尋簡報">
-      <div class="cats" id="cats" role="group" aria-label="分類"></div>
+      <input type="search" id="q" placeholder="搜尋，例如：遊戲" aria-label="搜尋教學資源">
     </div>
   </div>
   <div class="star"><div class="rays"></div><div class="ring"></div><div class="photo" id="photo"></div><span class="bulb" style="--n:0"></span><span class="bulb" style="--n:1"></span><span class="bulb" style="--n:2"></span><span class="bulb" style="--n:3"></span><span class="bulb" style="--n:4"></span><span class="bulb" style="--n:5"></span><span class="bulb" style="--n:6"></span><span class="bulb" style="--n:7"></span><span class="bulb" style="--n:8"></span><span class="bulb" style="--n:9"></span><span class="bulb" style="--n:10"></span><span class="bulb" style="--n:11"></span><span class="bulb" style="--n:12"></span><span class="bulb" style="--n:13"></span><span class="bulb" style="--n:14"></span><span class="bulb" style="--n:15"></span><span class="bulb" style="--n:16"></span><span class="bulb" style="--n:17"></span><span class="bulb" style="--n:18"></span><span class="bulb" style="--n:19"></span><span class="bulb" style="--n:20"></span><span class="bulb" style="--n:21"></span><span class="bulb" style="--n:22"></span><span class="bulb" style="--n:23"></span><div class="me" id="me"><img src="photo.webp?v=2" alt="王朝杰的照片"></div></div>
 </div></header>
-<section class="manage" id="panel" hidden><div class="wrap">
-  <b id="mstate"></b>
-  <p id="mhelp"></p>
-  <ol id="steps" hidden>
-    <li>按「下載 slides.js」。</li>
-    <li>打開 <a id="up" target="_blank" rel="noopener">GitHub 上傳頁</a>，把檔案拖進去，按 Commit changes。檔名要維持 slides.js。</li>
-    <li>等幾分鐘後重新整理網站，確認無誤再按「清除草稿」。</li>
-  </ol>
-  <div class="acts">
-    <button class="btn main" id="add">新增簡報</button>
-    <button class="btn" id="dl" hidden>下載 slides.js</button>
-    <button class="btn" id="chk">檢查網址</button>
-    <button class="plain del" id="drop" hidden>清除草稿</button>
-    <button class="plain" id="done">結束管理</button>
-  </div>
-</div></section>
-<main class="wrap" id="list"></main>
-<footer class="wrap"><span id="count"></span><button class="plain" id="still"></button><button class="plain" id="mng">管理清單</button></footer>
+<main class="wrap"><p id="note" hidden></p><div class="sub" id="how" role="group" aria-label="取得方式" hidden></div><div class="sub" id="tags" role="group" aria-label="SKILL 類別" hidden></div><div id="list"></div></main>
+<footer class="wrap"><span id="count"></span><button class="plain" id="still"></button><a class="plain" id="mng" rel="nofollow">後台登入</a></footer>
 
 <dialog id="big" aria-labelledby="bigt"><div>
   <h2 id="bigt"></h2><div id="bigqr"></div><div id="bigurl"></div>
   <button class="btn" id="bigx">關閉</button>
 </div></dialog>
-<dialog id="form" aria-labelledby="ft"><form novalidate>
-  <h2 id="ft"></h2>
-  <label>簡報名稱<input name="title" required></label>
-  <label>網址<input name="url" type="url" placeholder="https://" required></label>
-  <label>說明<textarea name="desc" rows="2"></textarea></label>
-  <label>分類<input name="category" list="catlist"><datalist id="catlist"></datalist></label>
-  <label>封面圖片<small>可以留空，會改用簡報名稱當封面。要放圖片，請先上傳到 GitHub 的 all/covers 資料夾，再填 covers/檔名.jpg。</small><input name="cover"></label>
-  <label>相關連結<small>一行一個，先寫名稱，空一格再寫網址。</small><textarea name="links" rows="3" placeholder="試題產生器 https://…"></textarea></label>
-  <p id="err" role="alert" hidden></p>
-  <div class="acts"><button type="button" class="plain" id="fcancel">取消</button><button class="btn main">儲存到草稿</button></div>
-</form></dialog>
+<dialog id="text" aria-labelledby="xt"><h2 id="xt"></h2><pre id="xp" tabindex="0"></pre><div class="acts"><button class="btn main" id="xc">複製內容</button><button class="btn" id="xx">關閉</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="qrcode.js"></script>
-<script src="slides.js?v=4"></script>
+<script src="config.js"></script><script src="store.js"></script><script src="slides.js?v=5"></script>
 <script>
-const UPLOAD='https://github.com/jie0710Git/jie0710Git.github.io/upload/main/all', KEY='portal_draft';
-const $=id=>document.getElementById(id);
-const live=JSON.parse(JSON.stringify(window.SLIDES||[]));
-let draft=null; try{draft=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!Array.isArray(draft))draft=null;
-let managing=false, cat='', status={}, editing=-1;
-const items=()=>managing&&draft?draft:live;
+const $=id=>document.getElementById(id),NAMES={deck:'教學簡報',tool:'教學工具',skill:'SKILL專區'},KEY='portal_list';
+let still=false,all=[],cat='deck',kind='',tag='',ready=false;
 const web=u=>{try{return /^https?:$/.test(new URL(u,location.href).protocol)}catch(e){return false}};
 function el(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){const v=props[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(x=>x!=null));return e}
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),t=n+4;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${t} ${t}`);s.setAttribute('shape-rendering','crispEdges');s.setAttribute('aria-hidden','true');s.innerHTML=`<rect width="${t}" height="${t}" fill="#fff"/><path d="${d}" fill="#000"/>`;return s}
-let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
-async function copy(u){try{await navigator.clipboard.writeText(u);toast('已複製網址')}catch(e){prompt('請按 Ctrl+C 複製',u)}}
-function showBig(s){$('bigt').textContent=s.title;$('bigqr').replaceChildren(qrSvg(s.url));$('bigurl').textContent=s.url.replace(/^https?:\/\//,'').replace(/\/$/,'');$('big').showModal()}
-function change(fn){const d=JSON.parse(JSON.stringify(draft||live));fn(d);draft=JSON.stringify(d)===JSON.stringify(live)?null:d;try{draft?localStorage.setItem(KEY,JSON.stringify(draft)):localStorage.removeItem(KEY)}catch(e){toast('瀏覽器無法保存草稿，請先下載再關閉')}render()}
-function row(s,i,all){
-  const st=status[s.url];
-  return el('article',{class:'item'},
-    el('a',{class:'cover',href:s.url,target:'_blank',rel:'noopener',tabIndex:-1,'aria-hidden':'true'},s.cover?el('img',{src:s.cover,alt:'',loading:'lazy',onerror:e=>e.target.replaceWith(el('span',{},s.title))}):el('span',{},s.title)),
-    el('div',{},
-      el('div',{class:'cat'},s.category||'',s.locked?el('span',{class:'lock'},'🔒 需要密碼'):null),
-      el('h2',{},s.title), s.desc?el('p',{},s.desc):null,
-      el('div',{class:'acts'},
-        el('a',{class:'btn main',href:s.url,target:'_blank',rel:'noopener'},'開啟簡報'),
-        el('button',{class:'btn',onclick:()=>copy(s.url)},'複製網址'),
-        ...(s.links||[]).map(l=>el('a',{href:l.url,target:'_blank',rel:'noopener'},l.name))),
-      managing?el('div',{class:'tools'},
-        el('button',{class:'plain',onclick:()=>openForm(i)},'編輯'),
-        el('button',{class:'plain',disabled:i===0,onclick:()=>change(d=>d.splice(i-1,0,d.splice(i,1)[0]))},'上移'),
-        el('button',{class:'plain',disabled:i===all.length-1,onclick:()=>change(d=>d.splice(i+1,0,d.splice(i,1)[0]))},'下移'),
-        el('button',{class:'plain del',onclick:()=>{change(d=>d.splice(i,1));toast('已從草稿移除「'+s.title+'」')}},'移除'),
-        st?el('span',{class:'state '+st[0]},st[1]):null):null),
-    el('button',{class:'qr',onclick:()=>showBig(s),'aria-label':'放大「'+s.title+'」的 QR Code'},qrSvg(s.url),'放大 QR Code'))}
+let tt;function toast(m){const o=[...document.querySelectorAll('dialog[open]')].pop()||document.body;o.append($('toast'));$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)}
+async function copy(u,m='已複製網址'){try{await navigator.clipboard.writeText(u);toast(m)}catch(e){const a=el('textarea',{value:u}),o=[...document.querySelectorAll('dialog[open]')].pop()||document.body;o.append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?m:'無法自動複製，請手動選取')}}
+const addr=s=>s.url&&web(s.url)?s.url:s.file&&s.file.html?new URL('tool.html?id='+s.file.id,location.href).href:'';
+function showBig(s){const u=addr(s);$('bigt').textContent=s.title;$('bigqr').replaceChildren(qrSvg(u));$('bigurl').textContent=u.replace(/^https?:\/\//,'').replace(/\/$/,'');$('big').showModal()}
+const cloud=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.status?'這個檔案目前沒有開放，請重新整理。':'連不上網路，請稍後再試。')}};
+const save=cloud(async s=>{toast('下載中…');const b=await STORE.file(s.file.id,p=>toast('下載中… '+Math.round(p*100)+'%')),a=el('a',{href:URL.createObjectURL(b),download:s.file.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('已下載')});
+const BODY={},body=async s=>BODY[s.body]||(BODY[s.body]=await(await STORE.file(s.body)).text());
+const COPIED='已複製。請貼到 Gemini，請它依內容建立技能。';
+const cp=cloud(async s=>{if(!BODY[s.body])toast('讀取中…');copy(await body(s),COPIED)});
+let cur=null;const read=cloud(async s=>{toast('讀取中…');const t=await body(s);$('toast').hidden=true;cur=s;$('xt').textContent=s.title;$('xp').textContent=t;$('text').showModal();$('xp').scrollTop=0});
+const mb=n=>n>1048576?(n/1048576).toFixed(0)+' MB':'';
+function acts(s){const o=[],u=addr(s),m=()=>'btn'+(o.length?'':' main'),A=(t,h,c)=>o.push(el('a',{class:c||m(),href:h,target:'_blank',rel:'noopener'},t)),B=(t,f,c)=>o.push(el('button',{class:c||m(),onclick:f},t));
+  if(u)A({deck:'開啟簡報',tool:'開啟工具'}[s.cat]||'開啟網頁',u);
+  if(s.share&&web(s.share))A('開啟 Gemini 分享',s.share);if(s.gem&&web(s.gem))A('開啟 Gem',s.gem);
+  if(s.body)B('複製 Gemini 技能',()=>cp(s));
+  if(s.file&&!s.file.html)B('下載'+(/\.(zip|skill)$/i.test(s.file.name)?' ZIP':'檔案')+(mb(s.file.size)?'（'+mb(s.file.size)+'）':''),()=>save(s));
+  if(u&&s.cat!=='skill')B('複製網址',()=>copy(u));if(s.cmd)B('複製安裝指令',()=>copy(s.cmd,'已複製安裝指令。'));
+  if(s.body)B('查看內容',()=>read(s),'lnk');
+  for(const l of[...(s.links||[]),...(s.src?[{name:'原始來源',url:s.src}]:[])])if(web(l.url))A(l.name,l.url,s.cat==='skill'?'lnk':'more');return el('div',{class:'acts'},...o)}
+function coverOf(s){const t=el('span',{},s.title);if(s.cover)return el('img',{src:s.cover,alt:'',loading:'lazy',onerror:e=>e.target.replaceWith(t)});
+  if(s.coverId)STORE.file(s.coverId).then(b=>t.replaceWith(el('img',{src:URL.createObjectURL(b),alt:''}))).catch(()=>{});return t}
+const tagsOf=s=>(s.tags&&s.tags.length?s.tags:[NAMES[s.cat]]).join('・');
+function row(s){const u=addr(s);if(s.el)return s.el;return s.el=el('article',{class:'item'+(u?'':' noqr')},
+    el(u?'a':'div',{class:'cover',...(u?{href:u,target:'_blank',rel:'noopener'}:{}),tabIndex:-1,'aria-hidden':'true'},coverOf(s)),
+    el('div',{},el('div',{class:'cat'},tagsOf(s),s.locked?el('span',{class:'lock'},'🔒 需要密碼'):null),el('h2',{},s.title),s.desc?el('p',{},s.desc):null,acts(s)),
+    u?el('button',{class:'qr',onclick:()=>showBig(s),'aria-label':'放大「'+s.title+'」的 QR Code'},qrSvg(u),'放大 QR Code'):null)}
+function chip(s){if(s.el)return s.el;return s.el=el('article',{class:'sk'},el('div',{class:'cat'},tagsOf(s)),el('h2',{},s.title),s.desc?el('p',{},s.desc):null,s.note?el('p',{class:'nt'},s.note):null,s.code?el('p',{class:'nt'},'內含程式碼，請先看過內容，確認後再執行。'):null,s.lic?el('p',{},'授權：'+s.lic):null,acts(s))}
+const norm=t=>t.toLowerCase().normalize('NFKC');
+const KIND=[['','全部',()=>true],['share','Gemini 分享',s=>s.share],['zip','可下載',s=>s.file]];
+function go(c){cat=c;kind=tag='';$('q').value='';render();const m=document.querySelector('main').getBoundingClientRect().top+scrollY;scrollTo({top:m-(innerWidth<=900?74:16),behavior:still?'auto':'smooth'})}
+function press(box,list,now,set){box.replaceChildren(...list.map(([v,t])=>el('button',{'aria-pressed':String(v===now),onclick:()=>{set(v);render()}},t)))}
 function render(){
-  const all=items(), cs=[...new Set(all.map(s=>s.category).filter(Boolean))];
-  if(cat&&!cs.includes(cat))cat='';
-  $('cats').replaceChildren(...['',...cs].map(c=>el('button',{'aria-pressed':String(c===cat),onclick:()=>{cat=c;render()}},c||'全部')));
-  $('catlist').replaceChildren(...cs.map(c=>el('option',{value:c})));
-  const q=$('q').value.trim().toLowerCase();
-  const hit=all.map((s,i)=>[s,i]).filter(([s])=>(!cat||s.category===cat)&&(!q||[s.title,s.desc,s.category,...(s.links||[]).map(l=>l.name)].join(' ').toLowerCase().includes(q)));
-  $('list').replaceChildren(...hit.map(([s,i])=>row(s,i,all)));
-  if(!hit.length)$('list').append(el('div',{class:'empty'},all.length?'找不到符合的簡報。換個關鍵字，或 ':'還沒有簡報。',all.length?el('button',{class:'plain',onclick:()=>{$('q').value='';cat='';render()}},'顯示全部'):null));
-  $('count').textContent='共 '+all.length+' 份簡報';
-  $('panel').hidden=!managing;$('mng').hidden=managing;
-  const has=!!draft;$('steps').hidden=$('dl').hidden=$('drop').hidden=!has;
-  $('mstate').textContent=has?'有尚未發布的草稿':'管理清單';
-  $('mhelp').textContent=has?'目前的修改只存在這台電腦的瀏覽器，照下面的步驟發布後，其他人才看得到。':'在這裡新增、編輯或調整順序。修改會先存成草稿，不會馬上公開。';
+  const n=c=>all.filter(s=>!c||s.cat===c).length;
+  const w=norm($('q').value).split(/\s+/).filter(Boolean);
+  $('cats').replaceChildren(...['deck','tool','skill'].map(c=>el('button',{'aria-pressed':String(c===cat&&!w.length),onclick:()=>go(c)},NAMES[c])));
+  const hit=all.filter(s=>(w.length||s.cat===cat)&&w.every(k=>norm([s.title,s.desc,s.file?s.file.name:'',...(s.tags||[]),...(s.links||[]).map(l=>l.name)].join(' ')).includes(k)));
+  const isS=cat==='skill'&&!w.length,S=hit.filter(s=>s.cat==='skill'),big=hit.filter(s=>s.cat!=='skill'),out=big.map(row);
+  $('how').hidden=$('tags').hidden=!isS||!n('skill');
+  if(isS){press($('how'),KIND.map(([v,t,f])=>[v,t]),kind,v=>kind=v);const T=[...new Set(all.filter(s=>s.cat==='skill').flatMap(s=>s.tags||[]))].sort((a,b)=>(a==='其他')-(b==='其他'));if(tag&&!T.includes(tag))tag='';press($('tags'),[['','全部類別'],...T.map(t=>[t,t])],tag,v=>tag=v)}
+  const f=KIND.find(k=>k[0]===kind)[2],sk=S.filter(s=>!isS||f(s)&&(!tag||(s.tags||[]).includes(tag)));
+  if(sk.length&&(isS||w.length))out.push(el('div',{class:'grid'},...sk.map(chip)));
+  if(sk.length&&(isS||w.length)&&sk.some(s=>/FunFun\.AI|gemini\.google|github/i.test(s.src||'')||s.share))out.push(el('p',{class:'src'},'使用前先讀過內容，不要輸入學生姓名、成績、輔導紀錄等個資。SKILL 由方方老師（張君聖）和多位老師製作，著作權屬於原作者。來源：',el('a',{href:'https://chunsheng612.github.io/FunFun.AI-Website/',target:'_blank',rel:'noopener'},'方方老師 教育 AI 工具箱'),'。'));
+  $('list').replaceChildren(...out);
+  if(!out.length)$('list').append(el('div',{class:'empty',role:'status'},!ready?'讀取中…':!w.length&&!n(cat)?'這一區還沒有內容。':'找不到符合的內容。換個關鍵字，或 ',ready&&(w.length||n(cat))?el('button',{class:'plain',onclick:()=>{$('q').value='';kind=tag='';render()}},'清除搜尋'):null));
 }
-function openForm(i){editing=i;const f=$('form').querySelector('form'),s=i<0?{}:items()[i];$('ft').textContent=i<0?'新增簡報':'編輯簡報';
-  for(const k of['title','url','desc','category','cover'])f[k].value=s[k]||'';f.links.value=(s.links||[]).map(l=>l.name+' '+l.url).join('\n');$('err').hidden=true;$('form').showModal()}
-$('form').querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=k=>f[k].value.trim();
-  const bad=(m,n)=>{$('err').textContent=m;$('err').hidden=false;f[n].focus()};
-  if(!v('title'))return bad('請填簡報名稱。','title');
-  if(!/^https?:\/\/\S+$/.test(v('url'))||!web(v('url')))return bad('網址要以 https:// 開頭，請貼上完整網址。','url');
-  const links=[];for(const line of v('links').split('\n').map(x=>x.trim()).filter(Boolean)){const m=line.match(/^(.+?)\s+(https?:\/\/\S+)$/);if(!m)return bad('這一行看不懂：「'+line+'」。請寫成「名稱 網址」。','links');links.push({name:m[1],url:m[2]})}
-  if(v('cover')&&!web(v('cover')))return bad('封面圖片的路徑不正確。','cover');
-  const s={...(editing>=0?items()[editing]:{}),title:v('title'),desc:v('desc'),category:v('category'),url:v('url'),cover:v('cover'),links};
-  change(d=>{editing<0?d.unshift(s):d[editing]=s});$('form').close();toast('已儲存到草稿')});
-$('dl').onclick=()=>{const t='// 簡報清單。可以在網站的「管理清單」裡修改後重新下載這個檔案，也可以直接編輯。\nwindow.SLIDES = '+JSON.stringify(draft||live,null,2)+';\n';const a=el('a',{href:URL.createObjectURL(new Blob([t],{type:'text/javascript'})),download:'slides.js'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-$('drop').onclick=()=>{if(confirm('清除草稿後，尚未發布的修改會消失。要清除嗎？')){change(d=>d.splice(0,d.length,...live));toast('已清除草稿')}};
-$('chk').onclick=async()=>{const b=$('chk');b.disabled=true;b.textContent='檢查中…';status={};
-  await Promise.all(items().map(async s=>{if(new URL(s.url).origin!==location.origin){status[s.url]=['','其他網站，請自行開啟確認'];return}
-    try{const r=await fetch(s.url,{cache:'no-store'});status[s.url]=r.ok?['ok','網址正常']:['bad','打不開（'+r.status+'）']}catch(e){status[s.url]=['bad','連不上']}}));
-  b.disabled=false;b.textContent='檢查網址';render()};
-$('add').onclick=()=>openForm(-1);$('fcancel').onclick=()=>$('form').close();$('bigx').onclick=()=>$('big').close();
-$('mng').onclick=()=>{managing=true;render();scrollTo(0,0)};$('done').onclick=()=>{managing=false;render()};
-$('q').oninput=render;$('up').href=UPLOAD;render();
+$('bigx').onclick=()=>$('big').close();$('xx').onclick=()=>$('text').close();$('xc').onclick=()=>cp(cur);$('text').addEventListener('close',()=>document.body.append($('toast')));$('big').addEventListener('close',()=>document.body.append($('toast')));
+$('q').oninput=render;$('mng').href=PORTAL.admin;render();
+(async()=>{try{all=await STORE.list();try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}
+  catch(e){let c=null;try{c=JSON.parse(localStorage.getItem(KEY))}catch(x){}all=c||window.SLIDES||[];$('note').textContent='目前連不上資料庫，先顯示備用清單。上傳的工具和檔案可能暫時打不開。';$('note').hidden=false}
+  ready=true;render();document.querySelectorAll('.item').forEach(e=>io.observe(e))})();
 
 /* 照片：沒有 photo.webp 時顯示人形 */
 const ph=$('me').querySelector('img');const noPhoto=()=>{$('me').remove();$('photo').innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="17" fill="#FFE9A8"/><path d="M16 104c0-26 15-39 34-39s34 13 34 39z" fill="#FFE9A8"/></svg>'};
@@ -244,7 +207,7 @@ document.querySelectorAll('.item').forEach(e=>io.observe(e));
 $('list').addEventListener('pointermove',e=>{const c=e.target.closest('.cover');if(!c||still)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*22+'deg')});
 $('list').addEventListener('pointerout',e=>{const c=e.target.closest('.cover');if(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
 /* 彩帶 */
-const cv=$('fx'),cx=cv.getContext('2d'),COL=['#FF2E93','#FFC93C','#2BD9FF','#8B3DFF','#4DFFB0','#fff'];let W,H,bits=[],raf=0,still=false;
+const cv=$('fx'),cx=cv.getContext('2d'),COL=['#FF2E93','#FFC93C','#2BD9FF','#8B3DFF','#4DFFB0','#fff'];let W,H,bits=[],raf=0;
 const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
 const bit=(x,y,vx,vy,life)=>({x,y,vx,vy,life,s:5+Math.random()*8,r:Math.random()*6.3,w:(Math.random()-.5)*.16,c:COL[Math.random()*COL.length|0],p:Math.random()*6.3});
 function rain(){bits=Array.from({length:Math.min(80,innerWidth/16|0)},()=>bit(Math.random()*innerWidth,Math.random()*innerHeight,0,.5+Math.random()*1.1,null))}
