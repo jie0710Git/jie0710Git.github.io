@@ -106,6 +106,8 @@ body{padding-left:216px}
 .sk h2{font-size:1.25rem;color:#FFE9AE;margin:2px 0 6px;overflow-wrap:anywhere}.sk p{margin:0 0 10px;font-size:1rem;color:#EADDFB;overflow-wrap:anywhere}.sk .cat{color:#FFD973;font-size:.95rem}
 .sk .nt{background:#5A1A78;border-radius:10px;padding:8px 12px;color:#fff}
 .sk .acts{margin-top:auto;padding-top:6px;gap:8px}.sk .btn{min-height:44px;padding:0 15px;font-size:1rem}.lnk{background:none;border:0;color:#9FEDFF;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
+.pg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:30px 0}.pg button{min-width:46px;min-height:46px;padding:0 14px;border-radius:14px;border:2px solid rgba(255,255,255,.4);background:rgba(24,4,47,.6);font-weight:700}.pg button:hover:not(:disabled){border-color:var(--gold)}.pg [aria-current]{background:var(--gold);border-color:var(--gold);color:#2B0A52}.pg button:disabled{opacity:.4;cursor:default}
+@media(max-width:520px){.pg{gap:6px}.pg button{min-width:44px;padding:0 9px}.pg button:first-child,.pg button:last-child{flex:1 1 40%;order:9}}
 .src{color:#EADDFB}.src a{color:#FFD973}
 #text{width:min(860px,calc(100vw - 24px));margin:auto;max-height:calc(100dvh - 24px);border-radius:20px;padding:26px;background:#fff}#text pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.7 "Noto Sans TC","PingFang TC",sans-serif;background:#F6F0FF;padding:16px;border-radius:12px;max-height:58vh;overflow:auto}
 @media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) 300px}.star{zoom:.75}.me img{bottom:-124px}.item,.item.noqr{grid-template-columns:minmax(0,1fr) 160px;gap:22px 28px}.item.noqr>div:last-child{grid-column:1/-1}.cover{grid-column:1/-1}}
@@ -178,6 +180,11 @@ const norm=t=>t.toLowerCase().normalize('NFKC');
 const KIND=[['','全部',()=>true],['share','Gemini 分享',s=>s.share],['zip','可下載',s=>s.file]];
 function go(c){cat=c;kind=tag='';$('q').value='';render();const m=document.querySelector('main').getBoundingClientRect().top+scrollY;scrollTo({top:m-(innerWidth<=900?74:16),behavior:still?'auto':'smooth'})}
 function press(box,list,now,set){box.replaceChildren(...list.map(([v,t])=>el('button',{'aria-pressed':String(v===now),onclick:()=>{set(v);render()}},t)))}
+const PER=15;let page=0,pkey='';
+function turn(p){page=p;render();const g=document.querySelector('.grid');scrollTo({top:g.getBoundingClientRect().top+scrollY-(innerWidth<=900?84:20),behavior:still?'auto':'smooth'});document.querySelector('.pg [aria-current]').focus({preventScroll:true})}
+function pager(N){const b=(t,p,o={})=>el('button',{onclick:()=>turn(p),...o},t),k=[...new Set([0,page-1,page,page+1,N-1])].filter(x=>x>=0&&x<N),o=[];
+  k.forEach((x,i)=>{if(i&&x-k[i-1]>1)o.push(x-k[i-1]===2?b(String(x),x-1,{'aria-label':'第 '+x+' 頁'}):el('span',{},'…'));o.push(b(String(x+1),x,{'aria-label':'第 '+(x+1)+' 頁',...(x===page?{'aria-current':'page'}:{})}))});
+  return el('nav',{class:'pg','aria-label':'SKILL 分頁'},b('上一頁',page-1,{disabled:page===0}),...o,b('下一頁',page+1,{disabled:page===N-1}))}
 function render(){
   const n=c=>all.filter(s=>!c||s.cat===c).length;
   const w=norm($('q').value).split(/\s+/).filter(Boolean);
@@ -187,7 +194,7 @@ function render(){
   $('how').hidden=$('tags').hidden=!isS||!n('skill');
   if(isS){press($('how'),KIND.map(([v,t,f])=>[v,t]),kind,v=>kind=v);const T=[...new Set(all.filter(s=>s.cat==='skill').flatMap(s=>s.tags||[]))].sort((a,b)=>(a==='其他')-(b==='其他'));if(tag&&!T.includes(tag))tag='';press($('tags'),[['','全部類別'],...T.map(t=>[t,t])],tag,v=>tag=v)}
   const f=KIND.find(k=>k[0]===kind)[2],sk=S.filter(s=>!isS||f(s)&&(!tag||(s.tags||[]).includes(tag)));
-  if(sk.length&&(isS||w.length))out.push(el('div',{class:'grid'},...sk.map(chip)));
+  if(sk.length&&(isS||w.length)){const key=[cat,kind,tag,w.join(' ')].join('|');if(key!==pkey){pkey=key;page=0}const N=Math.ceil(sk.length/PER);page=Math.min(page,N-1);out.push(el('div',{class:'grid'},...sk.slice(page*PER,page*PER+PER).map(chip)));if(N>1)out.push(pager(N))}
   if(sk.length&&(isS||w.length)&&sk.some(s=>/FunFun\.AI|gemini\.google|github/i.test(s.src||'')||s.share))out.push(el('p',{class:'src'},'使用前先讀過內容，不要輸入學生姓名、成績、輔導紀錄等個資。SKILL 由方方老師（張君聖）和多位老師製作，著作權屬於原作者。來源：',el('a',{href:'https://chunsheng612.github.io/FunFun.AI-Website/',target:'_blank',rel:'noopener'},'方方老師 教育 AI 工具箱'),'。'));
   $('list').replaceChildren(...out);
   if(!out.length)$('list').append(el('div',{class:'empty',role:'status'},!ready?'讀取中…':!w.length&&!n(cat)?'這一區還沒有內容。':'找不到符合的內容。換個關鍵字，或 ',ready&&(w.length||n(cat))?el('button',{class:'plain',onclick:()=>{$('q').value='';kind=tag='';render()}},'清除搜尋'):null));
